@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anti-Cheat Demo System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo-icon">⬡</div>
+  <h1>ANTI-CHEAT <span>//</span> DEMO SYSTEM</h1>
+  <div class="header-status">
+    <div class="status-dot"></div>
+    <span>SISTEMA ATTIVO</span>
+  </div>
+  <nav class="header-nav">
+    <button class="nav-btn active" id="nav-dashboard" onclick="switchView('dashboard')">
+      ⬡ DASHBOARD
+    </button>
+    <button class="nav-btn" id="nav-history" onclick="switchView('history')">
+      ◫ LOG SESSIONI
+    </button>
+  </nav>
+</header>
+
+<!-- ═══════════════════════ DASHBOARD ═══════════════════════ -->
+<main id="view-dashboard">
+
+  <section class="panel" id="panel-players">
+    <div class="panel-header">
+      <div class="panel-num">01</div>
+      <span class="panel-title">Gestione Giocatori</span>
+    </div>
+
+    <div class="field">
+      <label>Username</label>
+      <input type="text" id="input-username" placeholder="es. xX_Player_Xx" maxlength="30">
+    </div>
+
+    <div class="field">
+      <label>Tipo di cheat assegnato</label>
+      <select id="input-cheat">
+        <option value="none">🟢 Giocatore pulito</option>
+        <option value="aimbot">🔴 Aimbot</option>
+        <option value="macro">🟠 Macro</option>
+        <option value="teleport">🟣 Teleport</option>
+      </select>
+    </div>
+
+    <button class="btn btn-primary" onclick="createPlayer()">
+      + AGGIUNGI GIOCATORE
+    </button>
+
+    <div class="players-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Cheat assegnato</th>
+            <th>Suspicion</th>
+            <th>Rilevati</th>
+            <th>Events</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="players-tbody">
+          <tr><td colspan="6"><div class="empty-state">Caricamento...</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-sim">
+    <div class="panel-header">
+      <div class="panel-num">02</div>
+      <span class="panel-title">Simulazione Partita</span>
+    </div>
+
+    <div class="field">
+      <label>Durata simulazione (secondi)</label>
+      <input type="number" id="input-duration" value="15" min="5" max="120">
+    </div>
+
+    <div class="field">
+      <label>Seleziona giocatori</label>
+      <div class="player-select-list" id="player-select-list">
+        <div class="empty-state">Nessun giocatore disponibile</div>
+      </div>
+    </div>
+
+    <button class="btn btn-success" id="btn-start-sim" onclick="startSimulation()">
+      ▶ AVVIA SIMULAZIONE
+    </button>
+
+    <div class="field">
+      <label>Stato sessione corrente</label>
+      <div class="status-box idle" id="sim-status-box">
+        <span id="sim-status-icon">◻</span>
+        <span id="sim-status-text">Nessuna sessione attiva</span>
+      </div>
+    </div>
+
+    <div id="progress-wrap-sim" style="display:none">
+      <div class="progress-track">
+        <div class="progress-fill low" id="sim-progress-bar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="field" id="minimap-wrap" style="display:none">
+      <label>Minimappa — posizioni in tempo reale</label>
+      <div class="minimap-container">
+        <canvas id="minimap" width="280" height="280"></canvas>
+        <div id="minimap-legend"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-analysis">
+    <div class="panel-header">
+      <div class="panel-num">03</div>
+      <span class="panel-title">Analisi Anti-Cheat</span>
+    </div>
+
+    <button class="btn btn-danger" onclick="runAnalysis()">
+      🔍 ANALIZZA TUTTI
+    </button>
+
+    <div class="analysis-cards" id="analysis-cards">
+      <div class="empty-state">Esegui l'analisi per vedere i risultati</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══════════════════════ LOG SESSIONI ═══════════════════════ -->
+<div id="view-history" style="display:none">
+  <div class="history-toolbar">
+    <span class="history-title">LOG SESSIONI</span>
+    <button class="btn-refresh-history" onclick="loadHistory()" title="Aggiorna">↺ AGGIORNA</button>
+  </div>
+  <div id="history-content" class="history-content">
+    <div class="empty-state">Caricamento...</div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
